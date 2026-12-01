@@ -16,6 +16,11 @@ const path = require('node:path');
       await page.setViewportSize({width,height});
       await page.goto(process.env.PORTFOLIO_URL || 'http://127.0.0.1:5193');
       await page.locator('.study [data-project]').first().waitFor({state:'attached'});
+      assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('/lucide.min.js'))),false);
+      assert.ok(await page.locator('svg.glyph:visible use').evaluateAll(nodes=>nodes.length>0 && nodes.every(n=>{
+        const bounds=n.getBBox();
+        return document.getElementById(n.getAttribute('href').slice(1)) && bounds.width>0 && bounds.height>0;
+      })), 'Visible icons have local, nonempty symbols');
       const placements=page.locator('#projects .internship');
       assert.deepEqual(await placements.locator('h3').allTextContents(),['Кловери.Старт','Performance Lab']);
       assert.deepEqual(await page.locator('.study [data-project]').evaluateAll(els=>els.map(el=>el.dataset.project)),['ecommerce','api','mobile','pytest']);

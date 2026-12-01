@@ -15,7 +15,7 @@ Run python -m http.server 5193 --bind 127.0.0.1 from this directory. Open http:/
 - assets/app.js: dialogs, search and priority filter.
 - assets/docs/: public-safe resume and approved test exports.
 - assets/portrait.webp: optimized supplied portrait, without aesthetic changes.
-- assets/lucide.min.js: Lucide icons, ISC license in assets/LUCIDE-LICENSE.
+- scripts/prepare_icons.cjs: run with Node after changing icon names to refresh the inline SVG symbols. The Lucide source in assets/lucide.min.js is build-time only (assets/LUCIDE-LICENSE).
 - scripts/prepare_assets.py --source PATH: regenerate portrait and approved exports. It never copies original PDFs.
 - content/resume.json: public resume content.
 - scripts/create_public_resume.py: generate the public resume with ReportLab and Arial (Windows fonts).

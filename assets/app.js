@@ -1,12 +1,11 @@
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icon = name => '<i data-lucide="'+name+'"></i>';
-const refreshIcons = () => window.lucide?.createIcons();
+const icon = name => '<svg class="glyph" aria-hidden="true"><use href="#glyph-'+name+'"></use></svg>';
 const projects = window.portfolioProjects || [];
 const cases = window.portfolioCases || [];
 $('#project-list').innerHTML = projects.filter(p=>p.group!=='internship').map((p,i) => '<button class="project-row" data-project="'+p.id+'" aria-label="Подробнее: '+escapeHtml(p.title)+'"><span class="row-index">0'+(i+1)+'</span><span class="row-title">'+escapeHtml(p.title)+'<span class="row-kind">'+escapeHtml(p.kind)+'</span></span><span class="row-description">'+escapeHtml(p.description)+'</span><span class="row-arrow">'+icon('arrow-up-right')+'</span></button>').join('');
 const dialog = $('#detail-dialog');
-function openDetail(label,markup){$('#dialog-label').textContent=label;$('#dialog-content').innerHTML=markup;dialog.showModal();refreshIcons();}
+function openDetail(label,markup){$('#dialog-label').textContent=label;$('#dialog-content').innerHTML=markup;dialog.showModal();}
 function section(title,items){return '<section class="detail-section"><h3>'+title+'</h3><ul>'+items.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></section>';}
 document.addEventListener('click',e=>{
   const projectButton=e.target.closest('[data-project]');
@@ -17,7 +16,7 @@ document.addEventListener('click',e=>{
 $('#dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 let priority='all';
-function renderCases(){const query=$('#case-search').value.trim().toLocaleLowerCase('ru');const visible=cases.filter(c=>(priority==='all'||c.priority===priority)&&(c.id+' '+c.title).toLocaleLowerCase('ru').includes(query));$('#case-list').innerHTML=visible.length?visible.map(c=>'<tr><td>'+escapeHtml(c.id)+'</td><td><button class="case-link" data-case="'+c.id+'">'+escapeHtml(c.title)+'</button></td><td><span class="priority '+c.priority+'">'+escapeHtml(c.priority)+'</span></td><td>'+icon('arrow-up-right')+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">Ничего не найдено</td></tr>';$('#case-count').textContent='Показано '+visible.length+' из '+cases.length;refreshIcons();}
+function renderCases(){const query=$('#case-search').value.trim().toLocaleLowerCase('ru');const visible=cases.filter(c=>(priority==='all'||c.priority===priority)&&(c.id+' '+c.title).toLocaleLowerCase('ru').includes(query));$('#case-list').innerHTML=visible.length?visible.map(c=>'<tr><td>'+escapeHtml(c.id)+'</td><td><button class="case-link" data-case="'+c.id+'">'+escapeHtml(c.title)+'</button></td><td><span class="priority '+c.priority+'">'+escapeHtml(c.priority)+'</span></td><td>'+icon('arrow-up-right')+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">Ничего не найдено</td></tr>';$('#case-count').textContent='Показано '+visible.length+' из '+cases.length;}
 document.querySelectorAll('[data-priority]').forEach(b=>b.addEventListener('click',()=>{priority=b.dataset.priority;document.querySelectorAll('[data-priority]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderCases();}));
 $('#case-search').addEventListener('input',renderCases);
-renderCases();refreshIcons();
+renderCases();
