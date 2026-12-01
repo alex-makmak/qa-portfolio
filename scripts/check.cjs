@@ -37,9 +37,11 @@ const path = require('node:path');
     await page.getByRole('searchbox').fill('nothing-to-match');
     assert.match(await page.locator('#case-list').innerText(),/Ничего не найдено/);
     await page.getByRole('searchbox').fill('');
-    for(const id of ['skyrexio','ecommerce','api','mobile','pytest']){
+    assert.match(await page.locator('#experience article').filter({hasText:'Кловери.Старт'}).innerText(),/3 месяца/);
+    for(const id of ['skyrexio','vishenka','ecommerce','api','mobile','pytest']){
       await page.locator('[data-project="'+id+'"]').click();
       assert.equal(await page.getByRole('dialog').isVisible(),true);
+      if(id==='vishenka') assert.match(await page.getByRole('dialog').innerText(),/Составил 36 тест-кейсов/);
       await page.getByRole('button',{name:'Закрыть',exact:true}).click();
     }
     const baseURL=(process.env.PORTFOLIO_URL || 'http://127.0.0.1:5193/').replace(/\/?$/,'/');
@@ -50,6 +52,6 @@ const path = require('node:path');
     }
     assert.deepEqual(errors,[]);
     assert.equal(await page.locator('a[href*="recommendation.pdf"]').count(),0);
-    console.log('PASS: 5 viewport screenshots, overflow and first-fold checks, Telegram contacts, 21 cases, search, priority filter, 5 project dialogs, Escape, 3 downloads, no browser errors.');
+    console.log('PASS: 5 viewport screenshots, overflow and first-fold checks, Telegram contacts, 21 cases, search, priority filter, 6 project dialogs, Escape, 3 downloads, no browser errors.');
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
