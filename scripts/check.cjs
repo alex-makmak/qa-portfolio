@@ -15,7 +15,13 @@ const path = require('node:path');
     for (const [width,height] of [[1440,900],[1024,768],[768,1024],[390,844],[320,667]]) {
       await page.setViewportSize({width,height});
       await page.goto(process.env.PORTFOLIO_URL || 'http://127.0.0.1:5193');
-      await page.waitForSelector('[data-case="C389"]');
+      await page.locator('.study [data-project]').first().waitFor({state:'attached'});
+      const placements=page.locator('#projects .internship');
+      assert.deepEqual(await placements.locator('h3').allTextContents(),['Кловери.Старт','Performance Lab']);
+      assert.deepEqual(await page.locator('.study [data-project]').evaluateAll(els=>els.map(el=>el.dataset.project)),['ecommerce','api','mobile','pytest']);
+      const [a,b]=await placements.evaluateAll(els=>els.map(el=>el.getBoundingClientRect().toJSON()));
+      assert.ok(Math.abs(a.width-b.width)<2 && (width>760 ? Math.abs(a.top-b.top)<2 : b.top>=a.bottom-1));
+      assert.equal(await page.locator('.case-library').getAttribute('open'),null);
       assert.deepEqual(await page.locator('a[href^="https://t.me/"]').evaluateAll(links=>links.map(link=>link.href)),['https://t.me/AlexMakmak','https://t.me/AlexMakmak']);
       assert.equal(await page.locator('#experience article').filter({has:page.getByRole('heading',{name:'Яндекс',exact:true})}).locator('.timeline-meta').innerText(),'Сентябрь 2025 — настоящее время');
       assert.equal(await page.locator('#case-list tr').count(),21);
@@ -23,7 +29,10 @@ const path = require('node:path');
       assert.equal(await page.evaluate(()=>document.querySelector('#projects').getBoundingClientRect().top<innerHeight),true,'Next section not visible at '+width);
       assert.equal(await page.evaluate(()=>Array.from(document.querySelectorAll('a,button,input')).filter(el=>getComputedStyle(el).display!=='none').some(el=>{const r=el.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+1||r.left< -1)&&!el.classList.contains('skip');})),false,'Control outside viewport at '+width);
       await page.screenshot({path:path.join(directory,'viewport-'+width+'.png')});
+      if(width===1440||width===390) await page.locator('#projects').screenshot({path:path.join(directory,'internships-'+width+'.png')});
     }
+    await page.locator('.case-library summary').focus();
+    await page.keyboard.press('Enter');
     await page.getByRole('button',{name:'High',exact:true}).click();
     assert.equal(await page.locator('#case-list tr').count(),2);
     await page.getByRole('button',{name:'Все 21',exact:true}).click();

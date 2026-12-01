@@ -5,3 +5,42 @@
 @media(max-width:760px){.hero-inner{min-height:540px}.hero{background-position:right bottom;background-size:auto 235px}.hero-meta{max-width:165px}}
 @media(max-width:360px){h1{font-size:47px}.hero-copy{font-size:14px}.hero{background-size:auto 205px}.hero-meta{max-width:155px}.hero-inner{min-height:525px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.hero-label{font-size:14px;color:var(--blue)}
+.hero-copy{max-width:435px;text-wrap:pretty}
+.internships{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line)}
+.internship{display:flex;flex-direction:column;align-items:flex-start;padding:28px 36px 28px 0}
+.internship+.internship{padding:28px 0 28px 36px;border-left:1px solid var(--line)}
+.internship-meta{margin:0 0 14px;color:var(--muted);font-size:14px}
+.internship h3{margin:0 0 10px;font-size:28px;line-height:1.2}
+.product{display:flex;align-items:baseline;gap:8px;margin:0;font-size:16px;font-weight:600}
+.product svg{width:17px;height:17px;color:var(--blue);align-self:flex-start;margin-top:3px}
+.internship-work{max-width:52ch;margin:16px 0 20px;text-wrap:pretty}
+.internship .text-button{margin-top:auto;min-height:44px;color:var(--blue)}
+.case-library{border-block:1px solid var(--line)}
+.case-library summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;cursor:pointer;font-weight:600;list-style:none}
+.case-library summary::-webkit-details-marker{display:none}
+.case-library summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.case-library summary svg{color:var(--blue)}
+.case-library[open] summary svg{transform:rotate(180deg)}
+.case-library[open] .artifact-toolbar{margin-top:12px}
+.case-library[open] .artifact-foot{margin-bottom:20px}
+.study{border-top:1px solid var(--line)}
+.study .project-row{min-height:76px}
+@media(min-width:761px) and (max-width:900px){.hero-copy{max-width:345px}}
+@media(max-width:760px){
+  .hero{background-image:none}
+  .hero-inner{min-height:0;padding-block:32px}
+  .hero-inner::before{content:'';position:absolute;right:0;top:24px;width:94px;height:119px;background:url('portrait.webp') center top / cover no-repeat}
+  .hero .hero-label{font-size:12px;margin:0 0 12px}
+  .hero h1{max-width:calc(100% - 104px);font-size:40px}
+  .hero-copy{max-width:480px;margin:18px 0 20px;font-size:16px}
+  .hero-meta{max-width:none;flex-flow:row wrap;gap:4px 16px;margin-top:18px}
+  .internships{grid-template-columns:1fr}
+  .internship,.internship+.internship{padding:21px 0;border-left:0}
+  .internship+.internship{border-top:1px solid var(--line)}
+  .internship-meta{margin-bottom:8px}
+  .internship h3{font-size:24px}
+  .internship-work{margin:10px 0}
+}
+@media(max-width:360px){.hero-inner::before{width:73px;height:98px}.hero h1{font-size:32px;max-width:calc(100% - 81px)}}

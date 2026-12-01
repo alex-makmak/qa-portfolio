@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Александр Макмак — QA Engineer. Ручное тестирование Web и API, опыт Skyrexio, тест-кейсы и примеры работ.">
+<meta name="description" content="Александр Макмак, QA-инженер. Тестирование Яндекс Карт, стажировки в Кловери.Старт и Performance Lab, примеры тест-кейсов.">
 <meta name="theme-color" content="#f4f5f7"><title>Александр Макмак · QA Engineer</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
 <script defer src="assets/lucide.min.js"></script><script defer src="content/portfolio.js"></script><script defer src="content/cases.js"></script><script defer src="assets/app.js"></script>
@@ -11,33 +11,43 @@
 <a class="skip" href="#projects">Перейти к проектам</a>
 <header class="header wrap">
 <a class="brand" href="#"><span class="monogram">AM<span>.</span></span><span>Александр Макмак<br><small>QA Engineer</small></span></a>
-<nav aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#artifacts">Артефакты</a><a href="#experience">Опыт</a></nav>
+<nav aria-label="Основная навигация"><a href="#projects">Стажировки</a><a href="#artifacts">Тест-кейсы</a><a href="#experience">Опыт</a></nav>
 <a class="header-contact" href="https://t.me/AlexMakmak" target="_blank" rel="noopener noreferrer">На связи <i data-lucide="arrow-up-right"></i></a>
 </header>
 <main>
 <section class="hero" aria-labelledby="hero-title"><div class="wrap hero-inner">
-<p class="eyebrow"><span class="status-dot"></span> Web / API · Ручное тестирование</p>
-<h1 id="hero-title">Александр<br>Макмак<span>.</span></h1><p class="hero-role">QA Engineer</p>
-<p class="hero-copy">Проверяю не только интерфейс,<br>но и то, что происходит за ним.</p>
-<div class="hero-actions"><a class="button primary" href="#projects">Мои проекты <i data-lucide="arrow-down"></i></a><a class="button outline" href="assets/docs/resume.pdf" target="_blank" rel="noopener">Резюме <i data-lucide="file-down"></i></a></div>
+<p class="eyebrow hero-label">Портфолио QA-инженера</p>
+<h1 id="hero-title">Александр<br>Макмак<span>.</span></h1>
+<p class="hero-copy">Тестирую Яндекс Карты на Android и iOS. На стажировках проверял сервис уведомлений и торговый терминал: от действий в интерфейсе до ответов API.</p>
+<div class="hero-actions"><a class="button primary" href="#projects">Стажировки <i data-lucide="arrow-down"></i></a><a class="button outline" href="assets/docs/resume.pdf" target="_blank" rel="noopener">Резюме PDF <i data-lucide="file-down"></i></a></div>
 <div class="hero-meta"><span>Краснодар · Удалённо</span><a href="mailto:user.trail@gmail.com">user.trail@gmail.com <i data-lucide="arrow-up-right"></i></a></div>
-</div><div class="portrait-caption">Функциональное / Регрессионное / Интеграционное</div></section>
-<section id="projects" class="section wrap">
-<div class="section-heading"><div><p class="eyebrow">01 / Практика</p><h2>Работа, которую можно посмотреть</h2></div><span class="section-note">От сценария до подтверждённого результата</span></div>
-<article class="featured">
-<div class="featured-main"><div class="project-meta"><span class="pill">Командная стажировка</span><span>Февраль — июнь 2026</span></div><h3>Skyrexio<span class="project-index">/ 01</span></h3>
-<p class="project-subtitle">SaaS-платформа для трейдинга и управления активами</p><p>Smart Terminal, торговый дневник и P&amp;L. Проверял пользовательские сценарии, расчёты и обмен данными между интерфейсом и API.</p>
-<div class="tags"><span>Web</span><span>API</span><span>DevTools</span><span>Postman</span><span>SQL</span></div>
-<button class="text-button" data-project="skyrexio">Подробнее о моей работе <i data-lucide="arrow-up-right"></i></button></div>
-<div class="featured-evidence"><p class="eyebrow">Вклад в проект</p><div class="metric"><strong>500<span>+</span></strong><span>тест-кейсов и чек-листов</span></div><div class="metric"><strong>60<span>+</span></strong><span>зафиксированных дефектов</span></div><p class="source-note">За период стажировки, по рекомендательному письму Skyrexio.</p><a class="evidence-link" href="#artifacts"><i data-lucide="clipboard-check"></i> Примеры тест-кейсов <i data-lucide="arrow-down"></i></a></div>
-</article><div class="project-list" id="project-list"></div>
+</div></section>
+<section id="projects" class="section wrap" aria-labelledby="internships-title">
+<div class="section-heading"><h2 id="internships-title">Стажировки в QA</h2></div>
+<div class="internships">
+  <article class="internship">
+    <p class="internship-meta">QA-стажёр · 2026 · 3 месяца</p>
+    <h3>Кловери.Старт</h3>
+    <p class="product"><i data-lucide="bell"></i><span>«Вишенка» · Сервис уведомлений</span></p>
+    <p class="internship-work">Составил 36 тест-кейсов для формы отправки. Проверял выбор получателей и поведение формы при ошибке API. Обновил автотесты журнала уведомлений в Vitest.</p>
+    <button class="text-button" data-project="vishenka" aria-label="Подробнее о стажировке в Кловери.Старт">Подробнее о стажировке <i data-lucide="arrow-up-right"></i></button>
+  </article>
+  <article class="internship">
+    <p class="internship-meta">QA-стажёр · Февраль – июнь 2026</p>
+    <h3>Performance Lab</h3>
+    <p class="product"><i data-lucide="chart-no-axes-combined"></i><span>Skyrexio · Платформа для трейдинга</span></p>
+    <p class="internship-work">Проверял цену и объём ордеров, расчёт прибыли и убытка, фильтры торгового дневника. Сопоставлял данные на экране с ответами API и проверял исправления.</p>
+    <button class="text-button" data-project="skyrexio" aria-label="Подробнее о стажировке в Performance Lab">Подробнее о стажировке <i data-lucide="arrow-up-right"></i></button>
+  </article>
+</div>
 </section>
 <section class="artifacts-band" id="artifacts"><div class="wrap section">
-<div class="section-heading"><div><p class="eyebrow">02 / Документация</p><h2>Тест-кейсы из реального проекта</h2></div><a class="text-button" href="assets/docs/test-cases.xlsx" download>Скачать XLSX <i data-lucide="download"></i></a></div>
+<div class="section-heading"><div><p class="eyebrow">Пример моей работы</p><h2>Тест-кейсы торгового дневника Skyrexio</h2></div><a class="text-button" href="assets/docs/test-cases.xlsx" download aria-label="Скачать тест-кейсы Skyrexio в XLSX">Скачать XLSX <i data-lucide="download"></i></a></div>
+<details class="case-library"><summary><span>21 тест-кейс из TestRail</span><i data-lucide="chevron-down"></i></summary>
 <div class="artifact-toolbar"><div class="segmented" role="group" aria-label="Приоритет тест-кейсов"><button aria-pressed="true" data-priority="all">Все <span>21</span></button><button aria-pressed="false" data-priority="High">High</button><button aria-pressed="false" data-priority="Medium">Medium</button><button aria-pressed="false" data-priority="Low">Low</button></div><label class="search"><i data-lucide="search"></i><input id="case-search" type="search" placeholder="Найти сценарий" aria-label="Поиск тест-кейсов"></label></div>
 <div class="table-container"><table><thead><tr><th scope="col">ID</th><th scope="col">Сценарий · Skyrexio / Торговый дневник</th><th scope="col">Приоритет</th><th scope="col"><span class="sr-only">Открыть</span></th></tr></thead><tbody id="case-list"></tbody></table></div>
 <div class="artifact-foot"><span id="case-count" aria-live="polite"></span><span>Экспорт TestRail · Автор: Александр Макмак</span><a href="assets/docs/test-cases.csv" download>CSV <i data-lucide="download"></i></a></div>
-</div></section>
+</details></div></section>
 <section id="experience" class="section wrap"><div class="section-heading"><div><p class="eyebrow">03 / Профессиональный путь</p><h2>Опыт и инструменты</h2></div></div>
 <div class="experience-grid"><div class="timeline">
 <article><div class="timeline-meta">Сентябрь 2025 — настоящее время</div><h3>Яндекс</h3><p class="position">Специалист по тестированию</p><p>Мобильные Яндекс Карты: функциональные, регрессионные и интеграционные проверки на Android и iOS. Анализ трафика, логи и поведение приложения при изменении сетевых условий.</p></article>
@@ -51,7 +61,8 @@
 <div class="skill-group"><h3><i data-lucide="git-branch"></i> Работа в команде</h3><p>Git · Jira · TestRail · YouGile · Confluence · Scrum</p></div>
 <div class="growth"><span class="status-dot"></span><p>Развиваюсь в автоматизации.<br><strong>Python · pytest · основы CI/CD</strong></p></div>
 </div></div></section>
-<section class="contact-band" id="contact"><div class="wrap contact-inner"><div><p class="eyebrow">04 / Контакт</p><h2>Давайте познакомимся<span>.</span></h2><p>Рассматриваю позиции QA с фокусом на ручное тестирование Web/API.</p></div><div class="contact-actions"><a class="button primary" href="https://t.me/AlexMakmak" target="_blank" rel="noopener noreferrer">Написать в Telegram <i data-lucide="send"></i></a><a href="mailto:user.trail@gmail.com">user.trail@gmail.com <i data-lucide="arrow-up-right"></i></a><a href="https://github.com/alex-makmak" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="code-xml"></i></a></div></div></section>
+<section class="section wrap study" aria-labelledby="study-title"><div class="section-heading"><h2 id="study-title">Учебные проекты</h2></div><div id="project-list"></div></section>
+<section class="contact-band" id="contact"><div class="wrap contact-inner"><div><h2>Связаться со мной</h2><p>Рассматриваю позиции QA с фокусом на ручное тестирование Web/API.</p></div><div class="contact-actions"><a class="button primary" href="https://t.me/AlexMakmak" target="_blank" rel="noopener noreferrer">Написать в Telegram <i data-lucide="send"></i></a><a href="mailto:user.trail@gmail.com">user.trail@gmail.com <i data-lucide="arrow-up-right"></i></a><a href="https://github.com/alex-makmak" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="code-xml"></i></a></div></div></section>
 </main>
 <footer class="wrap footer"><span>Александр Макмак · QA Engineer</span><span>Портфолио / 2026</span><a href="#">Наверх <i data-lucide="arrow-up"></i></a></footer>
 <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="eyebrow" id="dialog-label"></span><button class="icon-button" id="dialog-close" aria-label="Закрыть" title="Закрыть"><i data-lucide="x"></i></button></div><div id="dialog-content"></div></dialog>
