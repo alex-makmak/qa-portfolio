@@ -17,8 +17,8 @@ Run python -m http.server 5193 --bind 127.0.0.1 from this directory. Open http:/
 - assets/portrait.webp: optimized supplied portrait, without aesthetic changes.
 - scripts/prepare_icons.cjs: run with Node after changing icon names to refresh the inline SVG symbols. The Lucide source in assets/lucide.min.js is build-time only (assets/LUCIDE-LICENSE).
 - scripts/prepare_assets.py --source PATH: regenerate portrait and approved exports. It never copies original PDFs.
-- content/resume.json: public resume content.
-- scripts/create_public_resume.py: generate the public resume with ReportLab and Arial (Windows fonts).
+- assets/docs/resume.pdf: the owner's original hh.ru PDF, served unchanged by the resume links.
+- content/resume.json and scripts/create_public_resume.py: legacy formatted draft; generation writes only to output/pdf/.
 
 ## Publication review
 
@@ -26,7 +26,7 @@ Website: https://alex-makmak.github.io/qa-portfolio/
 
 - Resume updated 13 October 2026 is the experience source. Team internship and educational projects are separated.
 - Skyrexio statistics are attributed to its recommendation: 500+ test cases AND checklists, 60+ defects.
-- Public resume excludes birth date, telephone and salary. Original PDFs and recommendation are not published and remain in ignored private-source/.
+- The owner approved the specific hh.ru export served as assets/docs/resume.pdf. Other source PDFs and the recommendation remain private.
 - Telegram: AlexMakmak, confirmed by the owner on 13 October 2026.
 - External links inherited from old site may require login. Public availability is not asserted.
 - Source test cases have blank Expected Result fields. Viewer does not invent results or execution statuses.

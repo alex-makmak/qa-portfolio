@@ -1,6 +1,5 @@
 """Generate the reviewed, public-safe resume from structured portfolio content."""
 import json
-import shutil
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -61,5 +60,4 @@ document = SimpleDocTemplate(str(output), pagesize=A4, topMargin=32, bottomMargi
                             leftMargin=38, rightMargin=38, title='Александр Макмак | QA Engineer',
                             author='Александр Макмак')
 document.build(story, onFirstPage=footer, onLaterPages=footer)
-shutil.copy2(output, ROOT / 'assets/docs/resume.pdf')
 print(output)
